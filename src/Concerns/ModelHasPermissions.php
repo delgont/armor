@@ -94,7 +94,7 @@ trait ModelHasPermissions
      */
     public function permissions() : BelongsToMany
     {
-        return $this->morphToMany(Permission::class, 'model', 'model_has_permissions', 'model_id', 'permission_id');
+        return $this->morphToMany(Permission::class, 'model', Permission::prefixedTable('model_has_permissions'), 'model_id', 'permission_id');
     }
 
      /**

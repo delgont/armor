@@ -117,4 +117,20 @@ return [
     // middleware.
     'log_guest_checks' => env('ARMOR_LOG_GUEST_CHECKS', false),
 
+    
+     /*
+    |--------------------------------------------------------------------------
+    | Table prefix
+    |--------------------------------------------------------------------------
+    | NOTE (v1.x): leave this EMPTY until version 2.
+    |
+    | Empty = legacy table names (roles, permissions, ...), so existing
+    | installs keep working with no action.
+    | Version 2 will ship with a default prefix. Existing installs will then
+    |
+    | Set it once per install. Changing it later means renaming tables.
+    | Check where you stand with: php artisan armor:v1.x:db:status
+    */
+    'table_prefix' => env('ARMOR_TABLE_PREFIX', ''),
+
 ];

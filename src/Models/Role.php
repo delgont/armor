@@ -30,6 +30,8 @@ use Illuminate\Support\Str;
 
 class Role extends Model
 {
+    use \Delgont\Armor\Models\Concerns\HasTablePrefix;
+
     use ModelHasPermissions;
 
     protected $fillable = ['name', 'description'];
@@ -48,7 +50,7 @@ class Role extends Model
 
     public function permissions(): BelongsToMany
     {
-        return $this->belongsToMany(Permission::class, 'role_has_permissions', 'role_id', 'permission_id')
+        return $this->belongsToMany(Permission::class, static::prefixedTable('role_has_permissions'), 'role_id', 'permission_id')
             ->withTimestamps();
     }
 

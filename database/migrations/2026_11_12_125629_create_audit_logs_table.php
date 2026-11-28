@@ -11,7 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('audit_logs', function (Blueprint $table) {
+        $p = config('armor.table_prefix', 'armor_');
+
+        Schema::create($p.'audit_logs', function (Blueprint $table) use($p) {
             $table->id();
             
             $table->unsignedBigInteger('user_id')->nullable();
@@ -38,7 +40,7 @@ return new class extends Migration
 
             $table->foreign('action_id')
             ->references('id')
-            ->on('system_actions')
+            ->on($p.'system_actions')
             ->cascadeOnDelete();
 
             $table->timestamps();
@@ -50,6 +52,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('audit_logs');
+        $p = config('armor.table_prefix', 'armor_');
+
+        Schema::dropIfExists($p.'audit_logs');
     }
 };

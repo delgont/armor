@@ -11,11 +11,13 @@ return new class extends Migration
      */
    public function up(): void
     {
-        if (Schema::hasTable('system_action_groups')) {
+        $p = config('armor.table_prefix', 'armor_');
+
+        if (Schema::hasTable($p.'system_action_groups')) {
             return;
         }
 
-        Schema::create('system_action_groups', function (Blueprint $table) {
+        Schema::create($p.'system_action_groups', function (Blueprint $table) {
 
                 $table->id();
 
@@ -39,6 +41,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('system_action_groups');
+        $p = config('armor.table_prefix', 'armor_');
+
+        Schema::dropIfExists($p.'system_action_groups');
     }
 };

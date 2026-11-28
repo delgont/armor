@@ -18,6 +18,8 @@ use Delgont\Armor\Models\Role;
 
 class RoleGroup extends Model
 {
+    use \Delgont\Armor\Models\Concerns\HasTablePrefix;
+
     protected $fillable = ['name'];
 
      protected static function booted()

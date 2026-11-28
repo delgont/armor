@@ -8,22 +8,26 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (Schema::hasColumn('permission_groups', 'parent_id')) {
+        $p = config('armor.table_prefix', 'armor_');
+
+        if (Schema::hasColumn($p.'permission_groups', 'parent_id')) {
             return;
         }
 
-        Schema::table('permission_groups', function (Blueprint $table) {
+        Schema::table($p.'permission_groups', function (Blueprint $table) use($p){
             $table->foreignId('parent_id')
                 ->nullable()
                 ->after('id')
-                ->constrained('permission_groups')
+                ->constrained($p.'permission_groups')
                 ->nullOnDelete();
         });
     }
 
     public function down(): void
     {
-        Schema::table('permission_groups', function (Blueprint $table) {
+        $p = config('armor.table_prefix', 'armor_');
+
+        Schema::table($p.'permission_groups', function (Blueprint $table) {
             $table->dropConstrainedForeignId('parent_id');
         });
     }

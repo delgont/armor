@@ -28,6 +28,8 @@ use LogicException;
  */
 class PermissionGroup extends Model
 {
+    use \Delgont\Armor\Models\Concerns\HasTablePrefix;
+
     /**
      * Safety limit when walking up the hierarchy, so corrupt data
      * (for example a cycle written outside Eloquent) cannot loop forever.

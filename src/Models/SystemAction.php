@@ -10,6 +10,8 @@ use Illuminate\Support\Str;
 
 class SystemAction extends Model
 {
+    use \Delgont\Armor\Models\Concerns\HasTablePrefix;
+
     protected $fillable = [
         'uuid',
         'action',

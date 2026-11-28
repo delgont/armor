@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AuditLog extends Model
 {
+    use \Delgont\Armor\Models\Concerns\HasTablePrefix;
+
     protected $fillable = [
 
         'user_id',

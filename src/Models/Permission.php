@@ -14,11 +14,14 @@ use Delgont\Armor\Contracts\Permission as PermissionContract;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
+use \Delgont\Armor\Models\Concerns\HasTablePrefix;
 
 
 
 class Permission extends Model implements PermissionContract
 {
+    use HasTablePrefix;
+
 
     protected $guarded = [];
 
@@ -48,7 +51,7 @@ class Permission extends Model implements PermissionContract
 
     public function roles() : BelongsToMany
     {
-        return $this->belongsToMany(Role::class, 'role_has_permissions', 'permission_id', 'role_id');
+        return $this->belongsToMany(Role::class, static::prefixedTable('role_has_permissions'), 'permission_id', 'role_id');
     }
 
 

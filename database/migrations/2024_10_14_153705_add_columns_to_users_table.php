@@ -11,7 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
+        $p = config('armor.table_prefix', 'armor_');
+
+        Schema::table('users', function (Blueprint $table) use($p) {
 
             if (!Schema::hasColumn('users', 'last_ip')) {
                 $table->string('last_ip')->nullable();
